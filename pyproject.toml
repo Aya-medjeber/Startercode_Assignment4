@@ -1,7 +1,36 @@
 [build-system]
-requires=["setuptools>=61"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="movie-booking-system"
-version="1.0.0"
-description="Assignment starter repository"
+name = "movie-booking-system"
+version = "1.0.0"
+description = "Movie Ticket Booking System packaged as a distributable Python package (CSCN73010 Assignment 4)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Aya" }]
+keywords = ["movie", "booking", "tickets", "packaging", "acceptance-testing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+movie-booking = "movie_booking.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-v"
